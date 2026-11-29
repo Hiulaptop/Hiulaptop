@@ -45,15 +45,15 @@
   const FLOW_INFO = {
     all: {
       badge: 'TOÀN HỆ THỐNG',
-      title: '5 repo, một lớp điều phối dùng chung',
-      body: 'Học viên học và nộp bài trên LMS. Mọi việc nặng — biên dịch, chấm bài, tạo học liệu — đều thành job đi qua NATS và Coordinator tới đúng pool worker. Nexus quyết định worker nào và loại job nào được phép chạy; Station dựng tất cả.',
-      comm: 'Bấm vào từng repo trên sơ đồ hoặc thanh 5 repo phía dưới để xem chi tiết giao tiếp.'
+      title: '6 repo, một lớp điều phối dùng chung',
+      body: 'Phụ huynh tìm hiểu và đăng ký học thử trên trang giới thiệu. Học viên học và nộp bài trên LMS. Mọi việc nặng — biên dịch, chấm bài, tạo học liệu — đều thành job đi qua NATS và Coordinator tới đúng pool worker. Nexus quyết định worker nào và loại job nào được phép chạy; Station dựng tất cả.',
+      comm: 'Bấm vào từng repo trên sơ đồ hoặc thanh 6 repo phía dưới để xem chi tiết giao tiếp.'
     },
     learning: {
       badge: 'HỌC TẬP & SSO',
       title: 'Đăng nhập một lần cho học viên và quản trị',
-      body: 'Người dùng đi qua Cloudflare Tunnel vào thinkalgo-lms (học tập, đề bài, contest) hoặc thinkalgo-nexus (quản trị). Hai ứng dụng dùng chung Keycloak SSO theo chuẩn OIDC, mỗi app có client và phiên riêng.',
-      comm: 'Người dùng → Cloudflare Tunnel (HTTPS) → thinkalgo-lms / thinkalgo-nexus ↔ Keycloak (OIDC) → PostgreSQL'
+      body: 'Người mới bắt đầu ở thinkcode.vn (thinkalgo-landing, trang tĩnh). Người dùng đi qua Cloudflare Tunnel vào thinkalgo-lms (học tập, đề bài, contest) hoặc thinkalgo-nexus (quản trị). Hai ứng dụng dùng chung Keycloak SSO theo chuẩn OIDC, mỗi app có client và phiên riêng.',
+      comm: 'Người mới → thinkcode.vn (GitHub Pages) · Người dùng → Cloudflare Tunnel (HTTPS) → thinkalgo-lms / thinkalgo-nexus ↔ Keycloak (OIDC) → PostgreSQL'
     },
     judge: {
       badge: 'CHẤM BÀI',
@@ -70,6 +70,12 @@
   };
 
   const REPO_INFO = {
+    landing: {
+      badge: 'REPO · THINKALGO-LANDING',
+      title: 'thinkalgo-landing — Trang giới thiệu (thinkcode.vn)',
+      body: 'Mặt tiền của trung tâm cho phụ huynh và học viên mới: các hành trình học, một buổi học mẫu, lộ trình, đăng ký học thử và kênh Zalo. Trang tĩnh HTML/CSS/JS theo ThinkAlgo Brand Guideline v3.0, không cần build.',
+      comm: 'Giao tiếp: người dùng → GitHub Pages (thinkcode.vn) · form đăng ký gửi POST JSON tới webhook · nằm ngoài stack của thinkalgo-station'
+    },
     lms: {
       badge: 'REPO · THINKALGO-LMS',
       title: 'thinkalgo-lms — Học tập và máy chấm bài (lms.thinkcode.vn)',
@@ -103,6 +109,7 @@
   };
 
   const REPO_PEERS = {
+    landing: ['users'],
     lms: ['users', 'tunnel', 'keycloak', 'postgres', 'nats', 'coordinator', 'judges', 'r2'],
     labs: ['tunnel', 'nats', 'coordinator', 'nexus', 'postgres', 'r2'],
     nexus: ['tunnel', 'keycloak', 'coordinator', 'workers', 'judges', 'postgres'],
