@@ -241,6 +241,21 @@ a.project:hover { transform: translate(-3px, -5px) rotate(calc(var(--r, 0deg) * 
   transition: transform 0.45s var(--spring);
 }
 a.project:hover .project-go { transform: rotate(-45deg) scale(1.1); }
+/* Ổ vé: purple brand gradient + glass details, echoing the Ove UI */
+.project-ove {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 204, 0, 0.38), transparent 38%),
+    radial-gradient(circle at 8% 100%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(135deg, #6a2599 0%, #9b2bef 55%, #b13dff 100%);
+}
+.project-ove .project-title { color: #fff; }
+.project-ove .ove-dot { color: #ffcc00; }
+.project-ove .project-desc { opacity: 0.92; }
+.project-ove .tags span {
+  opacity: 1; border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
 .project-soon { border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, 0.55); justify-content: center; }
 .project-soon .project-title { font-size: 38px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 
