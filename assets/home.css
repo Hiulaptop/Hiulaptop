@@ -242,7 +242,12 @@ a.project:hover { transform: translate(-3px, -5px) rotate(calc(var(--r, 0deg) * 
 }
 a.project:hover .project-go { transform: rotate(-45deg) scale(1.1); }
 .project-title-logo { display: flex; align-items: center; gap: 12px; }
-.project-title-logo img { width: 48px; height: 48px; flex: none; }
+.project-title-logo img { display: block; width: min(260px, 80%); height: auto; }
+/* ThinkAlgo: light cover per Brand Guideline v3.0 (Draft Paper, Think Ink text, gold only as accent) */
+.project-ta { border-left: 8px solid #dca027; }
+.project-ta .project-year { color: #5b6170; opacity: 1; }
+.project-ta .project-desc { color: #040707; opacity: 0.85; }
+.project-ta .tags span { color: #8a5a00; border-color: #e4b557; opacity: 1; background: #fcf7ee; }
 /* Ổ vé: purple brand gradient + glass details, echoing the Ove UI */
 .project-ove {
   background:
