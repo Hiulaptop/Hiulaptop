@@ -295,6 +295,12 @@ a.project:hover .project-go { transform: rotate(-45deg) scale(1.1); }
 .studev-products a:hover { background: var(--lime); transform: translate(-2px, -2px); }
 .studev-products b { font-size: 16px; }
 .studev-products span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.studev-discord {
+  align-self: flex-start; margin-top: 6px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px;
+  background: #5865f2; color: #fff; font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.2s var(--ease);
+}
+.studev-discord:hover { transform: translate(-2px, -2px); }
 @media (max-width: 560px) { .studev-products { grid-template-columns: 1fr; } }
 .project-soon { border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, 0.55); justify-content: center; }
 .project-soon .project-title { font-size: 38px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
