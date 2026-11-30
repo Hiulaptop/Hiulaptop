@@ -9,273 +9,264 @@
   <meta property="og:description" content="Nền tảng bán vé sự kiện: trang công khai, cổng ban tổ chức, check-in tại cửa và thanh toán payOS.">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="vi_VN">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8FF">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090042">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f4fb">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../neo-tokens.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../themes/ove.css">
-  <script src="../../arch.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="ove.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="root">
+  <div class="blobs" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
   <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
 
-  <header class="header">
-    <nav class="nav" aria-label="Điều hướng dự án">
-      <a class="brand" href="../../"><span>Hiu<span class="brand-accent">laptop</span></span><span class="brand-label">Archive</span></a>
-      <div class="links">
-        <a class="nav-link nav-link-back" href="../../">← Trang chủ</a>
-        <a class="nav-link" href="#boi-canh">Bối cảnh</a>
-        <a class="nav-link" href="#phan-toi">Phần tôi làm</a>
-        <a class="nav-link" href="#hanh-trinh">Hành trình</a>
-      </div>
+  <header class="top glass">
+    <a class="brand" href="../../">Hiu<b>laptop</b><small>Archive</small></a>
+    <nav class="top-links" aria-label="Điều hướng dự án">
+      <a class="back" href="../../#da-lam">← Trang chủ</a>
+      <a href="#boi-canh">Bối cảnh</a>
+      <a href="#phan-toi">Phần tôi làm</a>
+      <a href="#hanh-trinh">Hành trình</a>
     </nav>
   </header>
 
-  <main id="noi-dung" class="main" tabindex="-1">
-    <div class="project-topbar">
-      <a class="back-link" href="../../#da-lam">← Quay lại danh sách dự án</a>
-      <div class="palette-chip" title="Trang này dùng bảng màu riêng của Ổ vé">
-        <span class="palette-dots" aria-hidden="true">
-          <i style="background: #090042;"></i>
-          <i style="background: #9b2bef;"></i>
-          <i style="background: #ffcc00;"></i>
-        </span>
-        <span>Bảng màu Ổ vé · Mực tím &amp; Vàng</span>
+  <main id="noi-dung" class="wrap" tabindex="-1">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="ove-title">
+      <div>
+        <div class="chips">
+          <span class="chip glass chip-live"><span class="pulse" aria-hidden="true"></span>Đang chạy</span>
+          <span class="chip glass">02/2026 — nay</span>
+          <span class="chip glass">Bán vé sự kiện</span>
+          <span class="chip glass chip-gold">Làm theo nhóm</span>
+        </div>
+        <h1 id="ove-title" class="title"><span class="grad">Ổ vé</span><span class="dot">.</span></h1>
+        <p class="intro">Nền tảng bán vé và quản lý sự kiện cho thị trường Việt Nam: ban tổ chức tạo sự kiện, mở bán vé, gửi email cho người tham dự và check-in tại cửa; khán giả xem sự kiện và mua vé trực tuyến. Dự án làm theo nhóm — phần tôi gánh chủ yếu là <b>cơ sở dữ liệu, thanh toán, vòng đời đơn hàng và triển khai</b>.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://ove.studev.net" rel="noopener" target="_blank">Mở ove.studev.net ↗</a>
+          <a class="btn btn-glass glass" href="#phan-toi">Xem phần tôi làm ↓</a>
+        </div>
       </div>
-    </div>
 
-    <!-- ===== Đầu trang ===== -->
-    <section class="project-hero" aria-labelledby="ove-title">
-      <div class="project-hero-top">
-        <div class="project-hero-copy">
-          <div class="badge-row">
-            <span class="badge-year">02/2026 — nay</span>
-            <span class="badge-status"><span class="status-dot" aria-hidden="true"></span>Đang chạy</span>
-            <span class="badge-tag">Bán vé sự kiện</span>
-            <span class="badge-tag">Làm theo nhóm</span>
+      <div class="ticket-stage" aria-hidden="true">
+        <div class="ticket-back"></div>
+        <div class="ticket glass">
+          <div class="ticket-head">
+            <small>Vé điện tử · Ổ vé</small>
+            <strong>Sự kiện của bạn</strong>
+            <span>Đã thanh toán · payOS</span>
           </div>
-          <h1 id="ove-title" class="title">Ổ vé<span class="dot">.</span></h1>
-          <p class="intro">Ổ vé (Ove) là nền tảng bán vé và quản lý sự kiện cho thị trường Việt Nam: ban tổ chức tạo sự kiện, mở bán vé, gửi email cho người tham dự và check-in tại cửa; khán giả xem sự kiện và mua vé trực tuyến. Dự án làm theo nhóm — phần tôi gánh chủ yếu là cơ sở dữ liệu, thanh toán, vòng đời đơn hàng và triển khai.</p>
-        </div>
-        <div class="row">
-          <a class="button" href="https://ove.studev.net" rel="noopener" target="_blank">ove.studev.net ↗</a>
+          <div class="ticket-cut"></div>
+          <div class="ticket-body">
+            <dl>
+              <dt>Lịch diễn</dt><dd>Suất 1</dd>
+              <dt>Loại vé</dt><dd>Tiêu chuẩn</dd>
+              <dt>Check-in</dt><dd>Quét QR tại cửa</dd>
+            </dl>
+            <div class="qr">
+              <i></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i>
+              <i></i><i class="o"></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i>
+              <i></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i>
+              <i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i>
+              <i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i>
+              <i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i>
+              <i></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i>
+            </div>
+          </div>
         </div>
       </div>
-
-      <dl class="facts-strip">
-        <div class="fact-cell">
-          <dt>Vai trò</dt>
-          <dd>Thành viên nhóm · Backend, thanh toán, CI/CD</dd>
-        </div>
-        <div class="fact-cell">
-          <dt>Thời gian</dt>
-          <dd>Từ 02/2026, vẫn đang chạy</dd>
-        </div>
-        <div class="fact-cell">
-          <dt>Công nghệ</dt>
-          <dd>Next.js 16 · React 19 · MUI · Prisma · MySQL 8</dd>
-        </div>
-        <div class="fact-cell">
-          <dt>Trang web</dt>
-          <dd>ove.studev.net</dd>
-        </div>
-      </dl>
     </section>
 
+    <dl class="facts">
+      <div class="fact glass"><dt>Vai trò</dt><dd>Thành viên nhóm · Backend, thanh toán, CI/CD</dd></div>
+      <div class="fact glass"><dt>Thời gian</dt><dd>Từ 02/2026, vẫn đang chạy</dd></div>
+      <div class="fact glass"><dt>Công nghệ</dt><dd>Next.js 16 · React 19 · MUI · Prisma · MySQL 8</dd></div>
+      <div class="fact glass"><dt>Trang web</dt><dd>ove.studev.net</dd></div>
+    </dl>
+
     <!-- ===== 01 Bối cảnh ===== -->
-    <section id="boi-canh" class="section reveal" aria-labelledby="boi-canh-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">01</span>
-          <h2 id="boi-canh-heading" class="section-title">Một sự kiện bán vé cần gì.</h2>
-        </div>
+    <section id="boi-canh" class="section reveal" aria-labelledby="boi-canh-h">
+      <header class="sec-head">
+        <div><span class="sec-num">01</span><h2 id="boi-canh-h" class="sec-title">Một sự kiện bán vé cần gì</h2></div>
       </header>
-      <div class="now-card">
-        <p class="now-text">Vé của một sự kiện được bán dần trong nhiều tuần. Ban tổ chức cần tạo sự kiện với nhiều lịch diễn, mỗi lịch có loại vé, số lượng và khung giờ mở bán riêng; theo dõi đơn hàng, gửi email cho người mua, và đến ngày diễn thì quét mã ở cửa. Khán giả chỉ cần tìm được sự kiện, trả tiền nhanh và nhận vé ngay.</p>
-        <p class="now-text" style="margin-top:16px">Ổ vé gói tất cả trong một ứng dụng Next.js duy nhất, MySQL làm nguồn sự thật. Những thay đổi quan trọng — phát hành vé, thanh toán, check-in — đều chạy trong transaction để không bán lố, không trừ tiền hai lần, không check-in trùng.</p>
+      <div class="panel glass">
+        <p>Vé của một sự kiện được bán dần trong nhiều tuần. Ban tổ chức cần tạo sự kiện với nhiều lịch diễn, mỗi lịch có loại vé, số lượng và khung giờ mở bán riêng; theo dõi đơn hàng, gửi email cho người mua, và đến ngày diễn thì quét mã ở cửa. Khán giả chỉ cần tìm được sự kiện, trả tiền nhanh và nhận vé ngay.</p>
+        <p>Ổ vé gói tất cả trong một ứng dụng Next.js duy nhất, MySQL làm nguồn sự thật. Những thay đổi quan trọng — phát hành vé, thanh toán, check-in — đều chạy trong transaction để không bán lố, không trừ tiền hai lần, không check-in trùng.</p>
         <!-- Viết thêm: dự án bắt đầu từ đâu, nhóm gồm những ai, vì sao chọn làm bán vé. -->
       </div>
     </section>
 
     <!-- ===== 02 Sản phẩm ===== -->
-    <section id="san-pham" class="section reveal" aria-labelledby="san-pham-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">02</span>
-          <h2 id="san-pham-heading" class="section-title">Bốn cổng, một ứng dụng.</h2>
-        </div>
+    <section id="san-pham" class="section reveal" aria-labelledby="san-pham-h">
+      <header class="sec-head">
+        <div><span class="sec-num">02</span><h2 id="san-pham-h" class="sec-title">Bốn cổng, một ứng dụng</h2></div>
       </header>
-      <ul class="pillars-grid">
-        <li class="card">
-          <span class="pillar-num">01 · KHÁN GIẢ</span>
-          <h3 class="card-title">Trang công khai</h3>
-          <p class="card-description">Duyệt và tìm sự kiện theo danh mục, xem chi tiết, chọn loại vé, áp mã giảm giá và thanh toán qua payOS. Khách không cần tài khoản vẫn mua được: đơn được bảo vệ bằng access token riêng.</p>
+      <ul class="grid">
+        <li class="card glass">
+          <span class="kicker">Khán giả</span>
+          <h3>Trang công khai</h3>
+          <p>Duyệt và tìm sự kiện theo danh mục, xem chi tiết, chọn loại vé, áp mã giảm giá và thanh toán qua payOS. Khách không cần tài khoản vẫn mua được: đơn được bảo vệ bằng access token riêng.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">02 · BAN TỔ CHỨC</span>
-          <h3 class="card-title">Cổng quản lý sự kiện</h3>
-          <p class="card-description">Tạo sự kiện và lịch diễn, loại vé, mã giảm giá, danh sách người tham dự và đơn hàng (xuất CSV), chiến dịch email theo nhóm người mua, dashboard doanh số theo thời gian bán.</p>
+        <li class="card glass">
+          <span class="kicker">Ban tổ chức</span>
+          <h3>Cổng quản lý sự kiện</h3>
+          <p>Tạo sự kiện và lịch diễn, loại vé, mã giảm giá, danh sách người tham dự và đơn hàng (xuất CSV), chiến dịch email theo nhóm người mua, dashboard doanh số theo thời gian bán.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">03 · NHÂN VIÊN</span>
-          <h3 class="card-title">Check-in tại cửa</h3>
-          <p class="card-description">Quét QR hoặc mã vạch trên vé, check-in idempotent và có thể hoàn tác. Nhân viên được gán theo từng sự kiện.</p>
+        <li class="card glass">
+          <span class="kicker">Nhân viên</span>
+          <h3>Check-in tại cửa</h3>
+          <p>Quét QR hoặc mã vạch trên vé, check-in idempotent và có thể hoàn tác. Nhân viên được gán theo từng sự kiện.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">04 · QUẢN TRỊ</span>
-          <h3 class="card-title">Admin nền tảng</h3>
-          <p class="card-description">Quản lý người dùng, vai trò ban tổ chức và danh mục sự kiện. Quyền chia hai tầng: vai trò toàn cục và vai trò theo từng sự kiện (owner / staff).</p>
+        <li class="card glass">
+          <span class="kicker">Quản trị</span>
+          <h3>Admin nền tảng</h3>
+          <p>Quản lý người dùng, vai trò ban tổ chức và danh mục sự kiện. Quyền chia hai tầng: vai trò toàn cục và vai trò theo từng sự kiện (owner / staff).</p>
         </li>
       </ul>
     </section>
 
     <!-- ===== 03 Phần tôi làm ===== -->
-    <section id="phan-toi" class="section reveal" aria-labelledby="phan-toi-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">03</span>
-          <h2 id="phan-toi-heading" class="section-title">Phần tôi làm.</h2>
-        </div>
-        <span class="section-meta">Khoảng 140 / 470 commit</span>
+    <section id="phan-toi" class="section reveal" aria-labelledby="phan-toi-h">
+      <header class="sec-head">
+        <div><span class="sec-num">03</span><h2 id="phan-toi-h" class="sec-title">Phần tôi làm</h2></div>
+        <span class="sec-meta glass">Khoảng 140 / 470 commit</span>
       </header>
-      <ul class="pillars-grid">
-        <li class="card">
-          <span class="pillar-num">DỮ LIỆU</span>
-          <h3 class="card-title">Schema đầu tiên</h3>
-          <p class="card-description">Viết schema Prisma ban đầu: sự kiện, lịch diễn, loại vé, vé và thành viên của sự kiện — khung mà các tính năng sau đều dựa vào.</p>
+      <ul class="grid">
+        <li class="card glass">
+          <span class="kicker">Dữ liệu</span>
+          <h3>Schema đầu tiên</h3>
+          <p>Viết schema Prisma ban đầu: sự kiện, lịch diễn, loại vé, vé và thành viên của sự kiện — khung mà các tính năng sau đều dựa vào.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">THANH TOÁN</span>
-          <h3 class="card-title">Checkout và payOS</h3>
-          <p class="card-description">Luồng mua vé công khai tích hợp payOS và webhook; khóa giá lúc checkout, giữ chỗ mã giảm giá, đếm ngược thời hạn thanh toán, cho khách mua không cần đăng nhập.</p>
+        <li class="card card-ink glass">
+          <span class="kicker">Thanh toán</span>
+          <h3>Checkout và payOS</h3>
+          <p>Luồng mua vé công khai tích hợp payOS và webhook; khóa giá lúc checkout, giữ chỗ mã giảm giá, đếm ngược thời hạn thanh toán, cho khách mua không cần đăng nhập.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">VẬN HÀNH NỀN</span>
-          <h3 class="card-title">Job bảo trì có lease</h3>
-          <p class="card-description">Endpoint điều phối các việc chạy ngầm: hủy đơn quá hạn, gửi email hẹn giờ của ban tổ chức, gửi lại vé và Google Sheet khi lần đầu lỗi, khôi phục đơn đã trả tiền nhưng chưa giao vé.</p>
+        <li class="card glass">
+          <span class="kicker">Vận hành nền</span>
+          <h3>Job bảo trì có lease</h3>
+          <p>Endpoint điều phối các việc chạy ngầm: hủy đơn quá hạn, gửi email hẹn giờ của ban tổ chức, gửi lại vé và Google Sheet khi lần đầu lỗi, khôi phục đơn đã trả tiền nhưng chưa giao vé.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">EMAIL</span>
-          <h3 class="card-title">Hộp thư Gmail của ban tổ chức</h3>
-          <p class="card-description">Vé và chiến dịch email gửi từ chính Gmail của ban tổ chức qua app password được mã hóa, có giới hạn tốc độ và phân loại lỗi gửi.</p>
+        <li class="card glass">
+          <span class="kicker">Email</span>
+          <h3>Hộp thư Gmail của ban tổ chức</h3>
+          <p>Vé và chiến dịch email gửi từ chính Gmail của ban tổ chức qua app password được mã hóa, có giới hạn tốc độ và phân loại lỗi gửi.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">QUẢN TRỊ</span>
-          <h3 class="card-title">Vai trò và người tham dự</h3>
-          <p class="card-description">Thay hệ thống gói credit ban đầu bằng vai trò ban tổ chức do admin cấp; thêm API quản lý người tham dự, form thông tin khi checkout và CRUD cho khu admin.</p>
+        <li class="card glass">
+          <span class="kicker">Quản trị</span>
+          <h3>Vai trò và người tham dự</h3>
+          <p>Thay hệ thống gói credit ban đầu bằng vai trò ban tổ chức do admin cấp; thêm API quản lý người tham dự, form thông tin khi checkout và CRUD cho khu admin.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">TRIỂN KHAI</span>
-          <h3 class="card-title">CI/CD</h3>
-          <p class="card-description">Workflow CI và deploy qua GitHub Actions: ban đầu SSH lên máy chủ chạy PM2 với env lấy từ secrets, sau chuyển sang deploy vào Docker qua self-hosted runner.</p>
+        <li class="card glass">
+          <span class="kicker">Triển khai</span>
+          <h3>CI/CD</h3>
+          <p>Workflow CI và deploy qua GitHub Actions: ban đầu SSH lên máy chủ chạy PM2 với env lấy từ secrets, sau chuyển sang deploy vào Docker qua self-hosted runner.</p>
         </li>
       </ul>
     </section>
 
     <!-- ===== 04 Hành trình ===== -->
-    <section id="hanh-trinh" class="section reveal" aria-labelledby="hanh-trinh-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">04</span>
-          <h2 id="hanh-trinh-heading" class="section-title">Hành trình.</h2>
-        </div>
-        <span class="section-meta">Theo lịch sử commit</span>
+    <section id="hanh-trinh" class="section reveal" aria-labelledby="hanh-trinh-h">
+      <header class="sec-head">
+        <div><span class="sec-num">04</span><h2 id="hanh-trinh-h" class="sec-title">Hành trình</h2></div>
+        <span class="sec-meta glass">Theo lịch sử commit</span>
       </header>
-      <ul class="pillars-grid">
-        <li class="card">
-          <span class="pillar-num">02 – 03 / 2026</span>
-          <h3 class="card-title">Khởi động</h3>
-          <p class="card-description">Nhóm dựng repo, quy ước code và đăng nhập bằng Auth.js; tôi viết schema cơ sở dữ liệu đầu tiên.</p>
+      <ol class="timeline">
+        <li class="glass">
+          <time>02 – 03 / 2026</time>
+          <h3>Khởi động</h3>
+          <p>Nhóm dựng repo, quy ước code và đăng nhập bằng Auth.js; tôi viết schema cơ sở dữ liệu đầu tiên.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">07 / 2026</span>
-          <h3 class="card-title">Bán được vé thật</h3>
-          <p class="card-description">Checkout công khai với payOS, rồi hệ thống gói credit để phát hành vé. Cuối tháng bỏ credit, chuyển sang vai trò ban tổ chức; thêm lớp job bảo trì và xử lý các race giữa webhook và hết hạn.</p>
+        <li class="glass">
+          <time>07 / 2026</time>
+          <h3>Bán được vé thật</h3>
+          <p>Checkout công khai với payOS, rồi hệ thống gói credit để phát hành vé. Cuối tháng bỏ credit, chuyển sang vai trò ban tổ chức; thêm lớp job bảo trì và xử lý các race giữa webhook và hết hạn.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">08 / 2026</span>
-          <h3 class="card-title">Cho ban tổ chức dùng</h3>
-          <p class="card-description">Quản lý người tham dự, hộp thư Gmail riêng, quét vé cho nhân viên, Google Sheet check-in; dựng CI/CD và bản MVP chạy trên máy chủ.</p>
+        <li class="glass">
+          <time>08 / 2026</time>
+          <h3>Cho ban tổ chức dùng</h3>
+          <p>Quản lý người tham dự, hộp thư Gmail riêng, quét vé cho nhân viên, Google Sheet check-in; dựng CI/CD và bản MVP chạy trên máy chủ.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">09 / 2026</span>
-          <h3 class="card-title">Vòng đời thanh toán</h3>
-          <p class="card-description">Mã giảm giá một mã một đơn, đếm ngược thanh toán, đơn cho khách vãng lai, gửi lại vé khi lỗi; một loạt sửa race ở giữ chỗ và hết hạn đơn.</p>
+        <li class="glass">
+          <time>09 / 2026</time>
+          <h3>Vòng đời thanh toán</h3>
+          <p>Mã giảm giá một mã một đơn, đếm ngược thanh toán, đơn cho khách vãng lai, gửi lại vé khi lỗi; một loạt sửa race ở giữ chỗ và hết hạn đơn.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">11 / 2026</span>
-          <h3 class="card-title">Đánh bóng và tự host</h3>
-          <p class="card-description">Nhóm hoàn thiện SEO, dashboard sự kiện và giao diện; tôi chuyển deploy sang Docker qua self-hosted runner.</p>
+        <li class="glass">
+          <time>11 / 2026</time>
+          <h3>Đánh bóng và tự host</h3>
+          <p>Nhóm hoàn thiện SEO, dashboard sự kiện và giao diện; tôi chuyển deploy sang Docker qua self-hosted runner.</p>
         </li>
-      </ul>
+      </ol>
     </section>
 
     <!-- ===== 05 Chỗ phải nghĩ kỹ ===== -->
-    <section id="cho-kho" class="section reveal" aria-labelledby="cho-kho-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">05</span>
-          <h2 id="cho-kho-heading" class="section-title">Những chỗ phải nghĩ kỹ.</h2>
-        </div>
+    <section id="cho-kho" class="section reveal" aria-labelledby="cho-kho-h">
+      <header class="sec-head">
+        <div><span class="sec-num">05</span><h2 id="cho-kho-h" class="sec-title">Những chỗ phải nghĩ kỹ</h2></div>
       </header>
-      <ul class="pillars-grid">
-        <li class="card">
-          <span class="pillar-num">WEBHOOK vs HẾT HẠN</span>
-          <h3 class="card-title">Tiền về đúng lúc đơn bị hủy</h3>
-          <p class="card-description">Webhook payOS báo đã trả có thể tới cùng lúc job hủy đơn quá hạn. Mọi chuyển trạng thái đơn đi qua một chỗ duy nhất, trong transaction, và kết quả cuối cùng do cơ sở dữ liệu quyết định chứ không phải bên nào chạy trước.</p>
+      <ul class="grid">
+        <li class="card card-ink glass">
+          <span class="kicker">Webhook vs hết hạn</span>
+          <h3>Tiền về đúng lúc đơn bị hủy</h3>
+          <p>Webhook payOS báo đã trả có thể tới cùng lúc job hủy đơn quá hạn. Mọi chuyển trạng thái đơn đi qua một chỗ duy nhất, trong transaction, và kết quả cuối cùng do cơ sở dữ liệu quyết định chứ không phải bên nào chạy trước.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">KHÔNG BÁN LỐ</span>
-          <h3 class="card-title">Giữ chỗ mã giảm giá và vé</h3>
-          <p class="card-description">Giá được khóa lúc checkout, lượt dùng mã giảm giá được giữ chỗ và nhả ra khi đơn hết hạn hay hoàn tiền, có test riêng cho trường hợp nhiều người tranh cùng một mã.</p>
+        <li class="card glass">
+          <span class="kicker">Không bán lố</span>
+          <h3>Giữ chỗ mã giảm giá và vé</h3>
+          <p>Giá được khóa lúc checkout, lượt dùng mã giảm giá được giữ chỗ và nhả ra khi đơn hết hạn hay hoàn tiền, có test riêng cho trường hợp nhiều người tranh cùng một mã.</p>
         </li>
-        <li class="card">
-          <span class="pillar-num">JOB NỀN</span>
-          <h3 class="card-title">Không gửi trùng, không bỏ sót</h3>
-          <p class="card-description">Mỗi việc bảo trì giữ lease có hạn chót; kết quả về trễ sau khi lease hết bị từ chối. Email hẹn giờ không gửi hai lần, đơn đã trả tiền mà chưa giao vé được tìm lại và gửi bù.</p>
+        <li class="card glass">
+          <span class="kicker">Job nền</span>
+          <h3>Không gửi trùng, không bỏ sót</h3>
+          <p>Mỗi việc bảo trì giữ lease có hạn chót; kết quả về trễ sau khi lease hết bị từ chối. Email hẹn giờ không gửi hai lần, đơn đã trả tiền mà chưa giao vé được tìm lại và gửi bù.</p>
         </li>
       </ul>
     </section>
 
     <!-- ===== 06 Đang ở đâu ===== -->
-    <section id="trang-thai" class="section reveal" aria-labelledby="trang-thai-heading">
-      <header class="section-header">
-        <div class="section-header-main">
-          <span class="number">06</span>
-          <h2 id="trang-thai-heading" class="section-title">Đang ở đâu.</h2>
-        </div>
-        <span class="section-meta">Cập nhật 30/11/2026</span>
+    <section id="trang-thai" class="section reveal" aria-labelledby="trang-thai-h">
+      <header class="sec-head">
+        <div><span class="sec-num">06</span><h2 id="trang-thai-h" class="sec-title">Đang ở đâu</h2></div>
+        <span class="sec-meta glass">Cập nhật 30/11/2026</span>
       </header>
-      <ul class="pillars-grid">
-        <li class="card">
-          <span class="pillar-num">ĐANG CHẠY</span>
-          <h3 class="card-title">ove.studev.net</h3>
-          <p class="card-description">Bản đang phục vụ công khai, deploy tự động vào Docker qua GitHub Actions. Mã nguồn ở repo riêng tư của nhóm.</p>
-        </li>
-      </ul>
+      <div class="panel glass">
+        <p><b>Đang chạy tại ove.studev.net</b>, deploy tự động vào Docker qua GitHub Actions. Mã nguồn ở repo riêng tư của nhóm.</p>
+      </div>
       <!--
         Phần 07 — "Học được gì": vài dòng tự nhìn lại của bạn về làm việc nhóm, thanh toán, race condition...
         Khi viết xong, thêm một section giống các section trên với id="hoc-duoc" và số 07.
       -->
     </section>
 
-    <nav class="project-bottom-nav" aria-label="Điều hướng cuối trang">
-      <a class="back-link" href="../../">← Về trang chủ</a>
-      <div class="row">
-        <a class="button" href="https://ove.studev.net" rel="noopener" target="_blank">Mở Ổ vé ↗</a>
+    <nav class="bottom" aria-label="Điều hướng cuối trang">
+      <p>Mua thử một vé?</p>
+      <div class="actions">
+        <a class="back" href="../../">← Về trang chủ</a>
+        <a class="btn btn-primary" href="https://ove.studev.net" rel="noopener" target="_blank">Mở Ổ vé ↗</a>
       </div>
     </nav>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <span class="footer-brand">© Hiếu · hiulaptop.me</span>
-      <span class="footer-note">Ổ vé · Dự án nhóm, bảng màu lấy từ giao diện Ổ vé</span>
-    </div>
+  <footer class="wrap foot">
+    <span>© Hiếu · hiulaptop.me</span>
+    <span>Ổ vé · dự án nhóm · giao diện theo phong cách glass của Ổ vé</span>
   </footer>
-</div>
+
+  <script>
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach((el) => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      els.forEach((el) => io.observe(el));
+    })();
+  </script>
 </body>
 </html>
