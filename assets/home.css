@@ -227,6 +227,7 @@ main:focus { outline: none; }
 .now { position: relative; display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
 .note { position: relative; flex: 1 1 520px; max-width: 760px; padding: 34px clamp(22px, 4vw, 40px) 30px; box-shadow: var(--shadow); }
 .note-lime { background: var(--lime); }
+.note-sky { background: var(--sky); }
 .pin {
   position: absolute; top: -10px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ff9cc6, var(--pink) 60%, #c2185b); border: 2px solid var(--ink);
@@ -284,6 +285,17 @@ a.project:hover .project-go { transform: rotate(-45deg) scale(1.1); }
   background: rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
+/* StuDev: paper card with a product list */
+.project-studev { --accent: var(--ink); }
+.studev-products { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.studev-products a, .studev-products div {
+  display: grid; gap: 2px; height: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--desk); color: var(--ink); text-decoration: none; transition: transform 0.2s var(--ease), background 0.2s;
+}
+.studev-products a:hover { background: var(--lime); transform: translate(-2px, -2px); }
+.studev-products b { font-size: 16px; }
+.studev-products span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 560px) { .studev-products { grid-template-columns: 1fr; } }
 .project-soon { border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, 0.55); justify-content: center; }
 .project-soon .project-title { font-size: 38px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 
