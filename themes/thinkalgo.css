@@ -1,12 +1,281 @@
 /*
- * ThinkAlgo project detail palette
- * Directly uses ThinkAlgo Brand Guideline tokens from neo-tokens.css:
- * Navy (#1B2133), Gold (#DCA027), Warm White (#FAFAF7), Ink (#040707).
- *
- * To create a new project theme later, copy this file to themes/<slug>.css
- * and override the --neo-* color tokens for both light and dark modes.
+ * ThinkAlgo project page — follows ThinkAlgo Brand Guideline v3.0 (11/2026).
+ * Loaded after styles.css and replaces its neo-brutalist look:
+ *   Colours: Algo Gold #DCA027 · Think Ink #040707 · Code Night #1B2133 ·
+ *            Circuit Yellow #E9AA21 · Deep Gold #8A5A00 · Draft Paper #FAFAF7 · Graphite #5B6170
+ *   Ratio ≈ 60% Draft Paper · 30% Think Ink / Code Night · 10% gold.
+ *   Type: Quicksand (headings) · Plus Jakarta Sans (body, UI) · JetBrains Mono (code, small labels).
+ *   Contrast: gold is never used for small text on white — Deep Gold is used instead.
+ *   Spacing in multiples of 8px; light tone only.
  */
 
-:root {
-  --project-accent: var(--neo-primary);
+:root,
+:root:not([data-theme="light"]) {
+  color-scheme: light;
+  --ta-gold: #dca027;
+  --ta-ink: #040707;
+  --ta-night: #1b2133;
+  --ta-yellow: #e9aa21;
+  --ta-deep: #8a5a00;
+  --ta-paper: #fafaf7;
+  --ta-graphite: #5b6170;
+  --ta-panel: #f1f0eb;
+  --ta-line: #e4e2da;
+  --ta-gold-100: #f9eed8;
+  --ta-gold-50: #fcf7ee;
+
+  --neo-canvas: var(--ta-paper);
+  --neo-surface: #ffffff;
+  --neo-ink: var(--ta-ink);
+  --neo-text-muted: var(--ta-graphite);
+  --neo-surface-muted: var(--ta-panel);
+  --neo-primary: var(--ta-gold);
+  --neo-secondary: var(--ta-night);
+  --neo-secondary-foreground: var(--ta-paper);
+  --neo-accent: var(--ta-yellow);
+  --neo-brand-ink: var(--ta-ink);
+  --neo-border: var(--ta-line);
+  --neo-shadow-color: transparent;
+  --neo-focus: var(--ta-deep);
+  --neo-link: var(--ta-deep);
+  --neo-success: #e6f3ec;
+  --neo-success-ink: #187a42;
+  --neo-border-width: 1px;
+  --neo-radius: 16px;
+  --neo-shadow: none;
+  --neo-shadow-compact: none;
+  --neo-font-sans: "Plus Jakarta Sans", Arial, sans-serif;
+  --neo-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ta-font-head: "Quicksand", "Arial Rounded MT Bold", Arial, sans-serif;
+  --project-accent: var(--ta-gold);
+
+  /* Circuit pattern (Tin branch): white lines at ~6% on Code Night */
+  --ta-circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M0 120h80l24 24h110'/%3E%3Cpath d='M0 136h72l24 24h118'/%3E%3Ccircle cx='220' cy='144' r='5'/%3E%3Ccircle cx='220' cy='160' r='5'/%3E%3Cpath d='M360 40h-90l-24-24h-60'/%3E%3Cpath d='M360 56h-98l-24-24h-52'/%3E%3Crect x='176' y='11' width='10' height='10'/%3E%3Ccircle cx='181' cy='32' r='5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --neo-canvas: var(--ta-paper);
+    --neo-surface: #ffffff;
+    --neo-ink: var(--ta-ink);
+    --neo-text-muted: var(--ta-graphite);
+    --neo-surface-muted: var(--ta-panel);
+    --neo-border: var(--ta-line);
+    --neo-shadow-color: transparent;
+    --neo-focus: var(--ta-deep);
+    --neo-link: var(--ta-deep);
+    --neo-success: #e6f3ec;
+    --neo-success-ink: #187a42;
+  }
+}
+
+html { color-scheme: light; }
+.root { line-height: 1.65; }
+.root :is(h1, h2, h3, .title, .section-title, .card-title, .arch-inspector-title) {
+  font-family: var(--ta-font-head);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ===== Header & footer: Code Night with circuit pattern ===== */
+.header,
+.footer {
+  background: var(--ta-night) var(--ta-circuit) right center / 360px 200px;
+}
+.header { border-bottom: 0; }
+.footer { border-top: 0; }
+.brand { font-family: var(--ta-font-head); }
+.brand-accent { color: var(--ta-gold); }
+.nav-link { border-radius: 8px; }
+.nav-link:hover { color: var(--ta-yellow); border-bottom-color: transparent; background: rgba(255, 255, 255, 0.06); }
+.nav-link-back {
+  border: 1px solid rgba(220, 160, 39, 0.6);
+  border-radius: 999px;
+  color: var(--ta-gold);
+  padding-inline: 16px;
+}
+.nav-link-back:hover { background: var(--ta-gold); color: var(--ta-ink); }
+.footer-link { color: var(--ta-gold); }
+
+/* ===== Primitives ===== */
+.button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 24px;
+  background: var(--ta-gold);
+  color: var(--ta-ink);
+  font-weight: 700;
+  box-shadow: none;
+}
+.button:hover { transform: translateY(-1px); background: var(--ta-yellow); box-shadow: 0 8px 20px -10px rgba(138, 90, 0, 0.55); }
+.button:not([data-variant]):hover { background: var(--ta-yellow); }
+.button:active { transform: none; box-shadow: none; }
+.button[data-variant="outline"] { background: #fff; color: var(--ta-ink); border: 1px solid var(--ta-line); }
+.button[data-variant="outline"]:hover { background: var(--ta-gold-50); border-color: var(--ta-gold); }
+
+.card {
+  border: 1px solid var(--ta-line);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.card:hover { border-color: var(--ta-gold); }
+.card-description { font-size: 15px; }
+.card code { font-family: var(--neo-font-mono); font-size: 13px; background: var(--ta-gold-50); color: var(--ta-deep); padding: 1px 6px; border-radius: 6px; }
+
+/* Mono kicker in Deep Gold, uppercase with tracking (guideline: uppercase only for small mono labels) */
+.pillar-num {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ta-deep);
+  font: 600 11px/1.5 var(--neo-font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ===== Project top & hero ===== */
+.project-topbar { border-bottom: 1px solid var(--ta-line); }
+.back-link {
+  border: 1px solid var(--ta-line);
+  border-radius: 999px;
+  box-shadow: none;
+  padding-inline: 16px;
+}
+.back-link:hover { transform: none; box-shadow: none; background: var(--ta-gold-50); border-color: var(--ta-gold); color: var(--ta-ink); }
+.palette-chip { border: 1px solid var(--ta-line); border-radius: 999px; padding-inline: 14px; }
+.palette-dots i { border: 1px solid var(--ta-line); border-radius: 50%; }
+
+.ta-logo { display: block; width: 200px; max-width: 60%; height: auto; margin-bottom: 24px; }
+.title { font-size: clamp(40px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+.dot { background: none; color: var(--ta-gold); }
+.intro { font-size: 17px; color: var(--ta-graphite); }
+
+.badge-year,
+.badge-tag,
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 500 12px/1.5 var(--neo-font-mono);
+}
+.badge-year { background: var(--ta-night); color: var(--ta-paper); border-color: var(--ta-night); font-weight: 600; }
+.badge-tag { background: #fff; border: 1px solid var(--ta-line); color: var(--ta-ink); }
+.badge-status { background: var(--neo-success); color: var(--neo-success-ink); border: 1px solid rgba(24, 122, 66, 0.35); }
+
+.facts-strip { gap: 16px; }
+.fact-cell {
+  border: 1px solid var(--ta-line);
+  border-left: 4px solid var(--ta-gold);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 16px 20px;
+}
+.fact-cell dt { color: var(--ta-deep); letter-spacing: 0.12em; }
+.fact-cell dd { font-size: 15px; font-weight: 600; }
+
+/* ===== Sections: big gold number + Quicksand title ===== */
+.section { padding-top: 64px; }
+.section-header { border-bottom: 1px solid var(--ta-line); padding-bottom: 16px; margin-bottom: 32px; align-items: flex-end; }
+.section-header-main { align-items: center; gap: 16px; }
+.number {
+  font-family: var(--ta-font-head);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ta-gold);
+}
+.section-title { font-size: 32px; line-height: 1.15; }
+.section-meta { font-size: 12px; color: var(--ta-graphite); letter-spacing: 0.04em; }
+.pillars-grid { gap: 16px; }
+
+/* Context panel → Code Night "định vị" panel with circuit pattern */
+.now-card {
+  background: var(--ta-night) var(--ta-circuit) right bottom / 360px 200px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 32px;
+}
+.now-card .now-text { color: rgba(250, 250, 247, 0.92); font-size: 17px; }
+
+/* ===== Architecture diagram ===== */
+.project-showcase { border: 1px solid var(--ta-line); border-radius: 16px; box-shadow: none; padding: 32px; }
+.arch-kicker { color: var(--ta-deep); letter-spacing: 0.14em; font-weight: 600; }
+.arch-tab,
+.arch-toggle,
+.arch-reset {
+  border: 1px solid var(--ta-line);
+  border-radius: 999px;
+  background: #fff;
+  padding-inline: 16px;
+  font-family: var(--neo-font-sans);
+  font-size: 13px;
+}
+.arch-tab:hover,
+.arch-toggle:hover,
+.arch-reset:hover { transform: none; box-shadow: none; border-color: var(--ta-gold); }
+.arch-tab[aria-selected="true"] { background: var(--ta-gold); border-color: var(--ta-gold); color: var(--ta-ink); box-shadow: none; }
+.arch-toggle { background: var(--ta-night); border-color: var(--ta-night); color: var(--ta-paper); }
+.arch-toggle[aria-pressed="false"] { background: var(--ta-panel); color: var(--ta-ink); border-color: var(--ta-line); }
+
+.arch-canvas-wrap {
+  border: 1px solid var(--ta-line);
+  border-radius: 12px;
+  background-color: var(--ta-paper);
+  background-image: radial-gradient(rgba(27, 33, 51, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.svg-station-frame { fill: #fff; fill-opacity: 0.6; stroke: var(--ta-night); stroke-opacity: 0.35; stroke-width: 1.5; }
+.svg-pill { fill: var(--ta-night); stroke: var(--ta-night); }
+.svg-legend-box { fill: #fff; stroke: var(--ta-line); }
+.svg-box { fill: #fff; stroke: var(--ta-night); stroke-width: 1.5; }
+.svg-box-soft { fill: var(--ta-panel); stroke: #c9c8c0; }
+.svg-box-gold { fill: var(--ta-gold); stroke: var(--ta-gold); }
+.svg-title { font-family: var(--ta-font-head); font-weight: 700; fill: var(--ta-ink); }
+.svg-edge { stroke: var(--ta-night); stroke-width: 1.75; stroke-linecap: round; }
+.svg-edge-ctrl { stroke: var(--ta-graphite); stroke-width: 1.5; }
+.svg-edge.is-highlighted { stroke: var(--ta-gold); stroke-width: 2.5; }
+.svg-edge-lbl.is-highlighted { fill: var(--ta-deep); }
+.svg-node[role="button"]:hover .svg-box,
+.svg-node[role="button"]:hover .svg-pill { stroke: var(--ta-gold); stroke-width: 2.5; }
+.svg-node.is-selected .svg-box,
+.svg-node.is-selected .svg-pill { fill: var(--ta-gold); stroke: var(--ta-gold); stroke-width: 2.5; }
+.svg-packet { fill: var(--ta-gold); stroke: var(--ta-ink); stroke-width: 1.25; }
+.ah-fill-ink { fill: var(--ta-night); }
+.ah-fill-gold { fill: var(--ta-gold); }
+
+.arch-inspector {
+  background: #fff;
+  border: 1px solid var(--ta-line);
+  border-left: 4px solid var(--ta-gold);
+  border-radius: 12px;
+}
+.arch-inspector-badge { background: var(--ta-night); color: var(--ta-gold); border-radius: 6px; padding: 2px 10px; letter-spacing: 0.1em; }
+.arch-inspector-comm { color: var(--ta-deep); }
+
+.repo-pill {
+  border: 1px solid var(--ta-line);
+  border-radius: 999px;
+  padding-inline: 16px;
+}
+.repo-pill:hover { transform: none; box-shadow: none; border-color: var(--ta-gold); }
+.repo-pill[aria-pressed="true"] { background: var(--ta-gold); border-color: var(--ta-gold); box-shadow: none; }
+
+.project-bottom-nav {
+  border-top: 0;
+  margin-top: 64px;
+  padding: 24px 32px;
+  border-radius: 16px;
+  background: var(--ta-night) var(--ta-circuit) right center / 360px 200px;
+}
+.project-bottom-nav .back-link { background: transparent; color: var(--ta-paper); border-color: rgba(250, 250, 247, 0.3); }
+.project-bottom-nav .back-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: var(--ta-gold); }
+
+@media (max-width: 600px) {
+  .number { font-size: 36px; }
+  .section-title { font-size: 26px; }
+  .now-card, .project-showcase { padding: 20px; }
+  .project-bottom-nav { padding: 20px; }
 }

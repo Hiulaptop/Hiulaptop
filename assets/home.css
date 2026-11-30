@@ -241,6 +241,8 @@ a.project:hover { transform: translate(-3px, -5px) rotate(calc(var(--r, 0deg) * 
   transition: transform 0.45s var(--spring);
 }
 a.project:hover .project-go { transform: rotate(-45deg) scale(1.1); }
+.project-title-logo { display: flex; align-items: center; gap: 12px; }
+.project-title-logo img { width: 48px; height: 48px; flex: none; }
 /* Ổ vé: purple brand gradient + glass details, echoing the Ove UI */
 .project-ove {
   background:
