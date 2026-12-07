@@ -19,8 +19,9 @@
   --ta-deep: #8a5a00;
   --ta-paper: #fafaf7;
   --ta-graphite: #5b6170;
-  --ta-panel: #f1f0eb;
-  --ta-line: #e4e2da;
+  --ta-panel: #f3f2ed;
+  --ta-line: #e7e5de;
+  --ta-shadow: 0 1px 2px rgb(27 33 51 / .04), 0 8px 24px -12px rgb(27 33 51 / .14);
   --ta-gold-100: #f9eed8;
   --ta-gold-50: #fcf7ee;
 
@@ -116,7 +117,7 @@ html { color-scheme: light; }
 .card {
   border: 1px solid var(--ta-line);
   border-radius: 16px;
-  box-shadow: none;
+  box-shadow: var(--ta-shadow);
   transition: border-color 160ms ease, transform 160ms ease;
 }
 .card:hover { border-color: var(--ta-gold); }

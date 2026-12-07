@@ -30,8 +30,8 @@
   --grad-brand: linear-gradient(120deg, #6a2599 0%, #b13dff 100%);
   --grad-ink: radial-gradient(120% 90% at 0% 0%, #2a0f7a 0%, #090042 60%);
 
-  --r-card: 24px;
-  --r-pop: 20px;
+  --r-card: 20px;
+  --r-pop: 16px;
   --r-pill: 999px;
 
   --f-head: "Space Grotesk", "Be Vietnam Pro", "Segoe UI", sans-serif;
@@ -82,7 +82,7 @@ body {
 }
 
 a { color: var(--primary); }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 8px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--f-head); letter-spacing: -0.01em; margin: 0; }
 p { margin: 0; }
 
@@ -192,7 +192,7 @@ p { margin: 0; }
 
 /* Facts */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 24px; padding: 0; list-style: none; }
-.fact { padding: 18px 20px; border-radius: var(--r-pop); }
+.fact { padding: 16px; border-radius: var(--r-pop); }
 .fact dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
 .fact dd { margin: 6px 0 0; font-weight: 600; font-size: 15px; line-height: 1.45; }
 
@@ -246,6 +246,7 @@ p { margin: 0; }
 .bottom p { font-family: var(--f-head); font-size: 22px; font-weight: 700; }
 .bottom .back { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 14px; }
 .bottom .back:hover { color: #fff; }
+.bottom a:focus-visible { outline-color: #fff; }
 .bottom .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .bottom .btn-primary { background: var(--accent); color: var(--ink); box-shadow: 0 8px 20px rgba(255, 204, 0, 0.25); }
 
@@ -262,6 +263,7 @@ p { margin: 0; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
+  .ticket-back { transform: rotate(8deg) translate(10px, -8px); }
   .top { border-radius: var(--r-pop); flex-direction: column; align-items: flex-start; padding: 12px 14px; }
   .top-links { justify-content: flex-start; }
   .top-links a { padding: 6px 10px; font-size: 13px; }
