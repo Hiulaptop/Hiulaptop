@@ -45,27 +45,27 @@
   const FLOW_INFO = {
     all: {
       badge: 'TOÀN HỆ THỐNG',
-      title: '6 repo, một lớp điều phối dùng chung',
-      body: 'Phụ huynh tìm hiểu và đăng ký học thử trên trang giới thiệu. Học viên học và nộp bài trên LMS. Mọi việc nặng — biên dịch, chấm bài, tạo học liệu — đều thành job đi qua NATS và Coordinator tới đúng pool worker. Nexus quyết định worker nào và loại job nào được phép chạy; Station dựng tất cả.',
-      comm: 'Bấm vào từng repo trên sơ đồ hoặc thanh 6 repo phía dưới để xem chi tiết giao tiếp.'
+      title: '7 repo, một lớp điều phối dùng chung',
+      body: 'Phụ huynh tìm hiểu và đăng ký học thử trên trang giới thiệu. Học viên học, nộp code và giáo viên quản lý lớp/đề ngay trên LMS; các app dùng chung thư viện @thinkalgo/ui. Mọi việc nặng — biên dịch, chấm bài trong sandbox, tạo học liệu bằng agent — đều thành job đi qua NATS 6-account và Coordinator tới đúng pool worker. Nexus giữ Control Plane & IAM; Station dựng tất cả.',
+      comm: 'Bấm vào từng repo trên sơ đồ hoặc thanh 7 repo phía dưới để xem chi tiết giao tiếp.'
     },
     learning: {
-      badge: 'HỌC TẬP & SSO',
-      title: 'Đăng nhập một lần cho học viên và quản trị',
-      body: 'Người mới bắt đầu ở thinkcode.vn (thinkalgo-landing, trang tĩnh). Người dùng đi qua Cloudflare Tunnel vào thinkalgo-lms (học tập, đề bài, contest) hoặc thinkalgo-nexus (quản trị). Hai ứng dụng dùng chung Keycloak SSO theo chuẩn OIDC, mỗi app có client và phiên riêng.',
-      comm: 'Người mới → thinkcode.vn (GitHub Pages) · Người dùng → Cloudflare Tunnel (HTTPS) → thinkalgo-lms / thinkalgo-nexus ↔ Keycloak (OIDC) → PostgreSQL'
+      badge: 'HỌC TẬP, QUẢN LÝ & SSO',
+      title: 'Học tập, khu /manage giáo viên và đăng nhập một lần',
+      body: 'Người mới bắt đầu ở thinkcode.vn (thinkalgo-landing, trang tĩnh). Người dùng đi qua Cloudflare Tunnel vào thinkalgo-lms (học viên ở /learn, 27 màn hình quản lý ở /manage, cẩm nang /guide) hoặc thinkalgo-nexus (Control Plane & IAM). Cả hai dùng chung Keycloak SSO (tách quyền platform-admin và 5 vai trò LMS) và hệ token/component của @thinkalgo/ui.',
+      comm: 'Người mới → thinkcode.vn (GitHub Pages) · Người dùng → Cloudflare Tunnel (HTTPS) → thinkalgo-lms (/learn, /manage) / thinkalgo-nexus ↔ Keycloak (OIDC) · @thinkalgo/ui cung cấp token & component'
     },
     judge: {
       badge: 'CHẤM BÀI',
-      title: 'Bài nộp trên LMS được chấm qua Coordinator',
-      body: 'Học viên nộp code trên LMS. LMS ghi job chấm vào NATS JOBS; Coordinator kiểm hợp đồng, chọn Judge Worker còn slot trong pool judge và giao việc. Worker kéo bộ test từ R2, biên dịch và chấm trong sandbox, rồi trả verdict qua NATS về lại LMS.',
-      comm: 'thinkalgo-lms → NATS JOBS → thinkalgo-coordinator (snapshot từ thinkalgo-nexus) → dispatch → Judge Workers (bộ test từ R2) → RESULTS → thinkalgo-lms'
+      title: 'Chấm code sandbox cô lập qua Coordinator & SSE',
+      body: 'Học viên nộp code C++17/C++20/Python 3 trên LMS. lms-judge-bridge đẩy job chấm vào NATS JOBS và phục vụ bộ test qua mạng cô lập thinkalgo-judge; Coordinator kiểm hợp đồng judge.submission.evaluate@1 rồi giao tới Judge Worker còn slot. Worker gọi judge-sandbox (không mạng, giao tiếp Unix socket) chấm bài và đẩy verdict real-time về LMS qua SSE.',
+      comm: 'thinkalgo-lms + lms-judge-bridge → NATS JOBS (6-account ACL) → thinkalgo-coordinator → dispatch → Judge Workers + judge-sandbox (network_mode: none) → RESULTS → SSE về LMS'
     },
     jobs: {
       badge: 'TẠO HỌC LIỆU',
-      title: 'Labs dùng chung đường với chấm bài',
-      body: 'thinkalgo-labs ghi lượt chạy kèm outbox vào DB rồi bridge đẩy vào NATS JOBS. Coordinator chọn Labs Worker còn slot và push qua dispatch.<pool>.<id>. Worker chạy xong lưu spool đĩa, trả kết quả qua WORKER_EVENTS → RESULTS → inbox của Labs và tải file lớn thẳng lên R2.',
-      comm: 'thinkalgo-labs (outbox) → NATS JOBS → thinkalgo-coordinator → dispatch → Labs Workers → RESULTS → labs inbox · artifact & video → R2'
+      title: 'Labs dùng chung lớp điều phối với chấm bài',
+      body: 'thinkalgo-labs ghi lượt chạy kèm outbox vào DB (cho phép chọn chờ duyệt hay tự động duyệt từng bước ngay lúc nhập) rồi bridge đẩy vào NATS JOBS. Coordinator chọn Labs Worker còn slot và push qua dispatch.<pool>.<id>. Worker xuất gói bài Package v2, video hoặc ảnh, trả kết quả về inbox của Labs và tải file lớn lên R2.',
+      comm: 'thinkalgo-labs (outbox) → NATS JOBS → thinkalgo-coordinator → dispatch → Labs Workers → RESULTS → labs inbox · Package v2 & video → R2'
     }
   };
 
@@ -73,48 +73,55 @@
     landing: {
       badge: 'REPO · THINKALGO-LANDING',
       title: 'thinkalgo-landing — Trang giới thiệu (thinkcode.vn)',
-      body: 'Mặt tiền của trung tâm cho phụ huynh và học viên mới: các hành trình học, một buổi học mẫu, lộ trình, đăng ký học thử và kênh Zalo. Trang tĩnh HTML/CSS/JS theo ThinkAlgo Brand Guideline v3.0, không cần build.',
+      body: 'Mặt tiền của trung tâm cho phụ huynh và học viên mới: các hành trình học, một buổi học mẫu, lộ trình, đăng ký học thử và kênh Zalo. Trang tĩnh HTML/CSS/JS theo bộ nhận diện ThinkAlgo, không cần build.',
       comm: 'Giao tiếp: người dùng → GitHub Pages (thinkcode.vn) · form đăng ký gửi POST JSON tới webhook · nằm ngoài stack của thinkalgo-station'
     },
     lms: {
       badge: 'REPO · THINKALGO-LMS',
-      title: 'thinkalgo-lms — Học tập và máy chấm bài (lms.thinkcode.vn)',
-      body: 'Trang học chính của trung tâm, gồm luôn phần OJ: khóa học, lớp, bài học, bài tập, đề bài, contest, kết quả, học phí và chứng chỉ. Khi học viên nộp code, LMS tạo job chấm và nhận verdict qua NATS. Next.js render phía server, dữ liệu trong PostgreSQL, đăng nhập qua Keycloak.',
-      comm: 'Giao tiếp: Cloudflare Tunnel → thinkalgo-lms ↔ Keycloak (OIDC) · job chấm → NATS JOBS → Coordinator → Judge Workers → RESULTS → LMS'
+      title: 'thinkalgo-lms — Học tập, quản lý /manage & máy chấm (lms.thinkcode.vn)',
+      body: 'Ứng dụng lõi của trung tâm: khu học viên (/learn, đề bài, contest, học phí, chứng chỉ), khu quản lý 27 màn hình (/manage) truy vấn thẳng DB với 5 vai trò giáo viên/nhân sự, cẩm nang /guide và /brand-guideline v5.0. Kèm lms-judge-bridge + judge-sandbox chấm C++17/C++20/Python 3 trả verdict real-time qua SSE.',
+      comm: 'Giao tiếp: Cloudflare Tunnel → thinkalgo-lms ↔ Keycloak (client thinkalgo-site) · lms-judge-bridge ↔ NATS JOBS/RESULTS · Judge Workers + sandbox cô lập · GET /api/internal/lms/v1/metrics (HMAC) cho Nexus'
     },
     labs: {
       badge: 'REPO · THINKALGO-LABS',
-      title: 'thinkalgo-labs — Xưởng tạo học liệu bằng agent',
-      body: 'Chạy workflow agent (Claude Agent SDK, FFmpeg, Chromium) để soạn đề, bộ test, ảnh lời giải, video bài giảng và bài truyền thông, có bước người duyệt. Labs làm chủ vòng đời lượt chạy; worker chạy trên pool đa VPS.',
+      title: 'thinkalgo-labs — Xưởng tạo học liệu bằng agent (labs.thinkcode.vn)',
+      body: 'Chạy workflow agent (Claude Agent SDK, FFmpeg, Chromium) để soạn đề, gói bài Package v2 (import trực tiếp sang OJ), ảnh lời giải, video bài giảng và bài truyền thông. Hỗ trợ chọn chế độ chờ duyệt hay tự động duyệt từng bước ngay lúc tạo lượt chạy.',
       comm: 'Giao tiếp: Labs web + bridge (outbox/inbox) ↔ NATS (JOBS / RESULTS) · Labs Workers nhận dispatch từ Coordinator, heartbeat tới NATS & Nexus, tải file lên R2'
     },
     nexus: {
       badge: 'REPO · THINKALGO-NEXUS',
-      title: 'thinkalgo-nexus — Quản trị & Control Plane',
-      body: 'Tạo pool, cấp token đăng ký một lần cho worker, theo dõi heartbeat và duyệt hợp đồng job (type@version) cho cả judge lẫn Labs. Phát snapshot registry để Coordinator chỉ giao việc cho worker hợp lệ.',
-      comm: 'Giao tiếp: Keycloak (OIDC) · mọi worker enroll & heartbeat 10s → thinkalgo-nexus → registry snapshot cho thinkalgo-coordinator'
+      title: 'thinkalgo-nexus — Control Plane & IAM (admin.thinkcode.vn)',
+      body: 'Trang quản trị nền tảng cho platform-admin: quản lý pool, cấp token đăng ký worker, duyệt hợp đồng job (type@version), phát snapshot cho Coordinator, quản lý vai trò đồng thời 2 client Keycloak (admin + site), theo dõi Labs và xem Metric Overview chỉ đọc của LMS (redirect 307 link cũ sang /manage).',
+      comm: 'Giao tiếp: Keycloak IAM (2 client) · worker enroll & heartbeat → thinkalgo-nexus → registry snapshot cho thinkalgo-coordinator · HMAC metrics từ thinkalgo-lms'
     },
     coordinator: {
       badge: 'REPO · THINKALGO-COORDINATOR',
       title: 'thinkalgo-coordinator — Lớp điều phối job viết bằng Go',
-      body: 'Dịch vụ mỏng đứng giữa NATS JetStream và các pool worker, dùng chung cho chấm bài và tạo học liệu. Không chạy nghiệp vụ: chỉ kiểm hợp đồng job, chọn worker còn slot, push dispatch, giữ lease/fence trong PostgreSQL và đẩy kết quả về RESULTS cho đúng owner.',
+      body: 'Dịch vụ mỏng đứng giữa NATS JetStream (phân quyền 6 account, tách stream judge) và các pool worker, dùng chung cho chấm bài và tạo học liệu. Kiểm hợp đồng job, chọn worker còn slot, push dispatch, hỗ trợ drain worker, giữ lease/fence trong PostgreSQL và phơi internal admin API có token.',
       comm: 'Giao tiếp: kéo registry từ thinkalgo-nexus · nhận JOBS & đẩy RESULTS qua NATS · dispatch.<pool>.<id> tới Judge Workers và Labs Workers · attempt/lease tại PostgreSQL'
+    },
+    ui: {
+      badge: 'REPO · THINKALGO-UI',
+      title: 'thinkalgo-ui — Thư viện @thinkalgo/ui (v0.1.3)',
+      body: 'Bộ token màu/cỡ, 12+ component trình bày mặc định Server Component và 3 khung layout (AppShell, PageContainer, PageHeader) dùng chung cho LMS, Admin và bản CSS token cho trang đăng nhập Keycloak. Không dependency ngoài React, không import next/*, có guard test chặn màu cứng và client boundary thừa.',
+      comm: 'Phân phối: đóng gói .tgz cài trực tiếp vào vendor/ của thinkalgo-lms và thinkalgo-nexus; xuất tokens.css/components.css cho theme Keycloak trong thinkalgo-station'
     },
     station: {
       badge: 'REPO · THINKALGO-STATION',
       title: 'thinkalgo-station — Hạ tầng tự vận hành & Runbook',
-      body: 'Đóng gói core stack bằng Docker Compose với các mạng tách biệt: PostgreSQL, Keycloak, NATS JetStream, Cloudflare Tunnel, LMS, Nexus, Coordinator và Labs, cùng runbook dựng lại từ đầu. Không chứa secret.',
-      comm: 'Giao tiếp: cung cấp đường vào Cloudflare Tunnel, Keycloak, bus NATS JetStream và PostgreSQL tách DB/role cho toàn hệ thống'
+      body: 'Đóng gói core stack bằng Docker Compose (13+ container production) với mạng cô lập thinkalgo-judge, PostgreSQL 18.7, Keycloak 26.8.2 (theme Auth đồng bộ token @thinkalgo/ui), NATS JetStream 6-account ACL và Cloudflare Tunnel chặn các đường dẫn nội bộ ngoài biên. Không chứa secret.',
+      comm: 'Giao tiếp: cung cấp Cloudflare Tunnel (chặn /api/internal và /api/worker-registry ngoài biên), Keycloak SSO, NATS JetStream và PostgreSQL tách DB/role'
     }
   };
 
   const REPO_PEERS = {
     landing: ['users'],
-    lms: ['users', 'tunnel', 'keycloak', 'postgres', 'nats', 'coordinator', 'judges', 'r2'],
+    lms: ['users', 'tunnel', 'keycloak', 'postgres', 'nats', 'coordinator', 'judges', 'r2', 'ui'],
     labs: ['tunnel', 'nats', 'coordinator', 'nexus', 'postgres', 'r2'],
-    nexus: ['tunnel', 'keycloak', 'coordinator', 'workers', 'judges', 'postgres'],
+    nexus: ['tunnel', 'keycloak', 'coordinator', 'workers', 'judges', 'postgres', 'ui'],
     coordinator: ['nexus', 'nats', 'workers', 'judges', 'postgres'],
-    station: ['users', 'lms', 'labs', 'nexus', 'coordinator', 'workers', 'judges']
+    ui: ['lms', 'nexus', 'keycloak'],
+    station: ['users', 'lms', 'labs', 'nexus', 'coordinator', 'workers', 'judges', 'ui']
   };
 
   let activeFlow = 'all';
